@@ -5,7 +5,7 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 21
+      default-days: 7
     open-pull-requests-limit: 5
 
   - package-ecosystem: docker
@@ -13,7 +13,7 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 21
+      default-days: 7
     ignore:
       # Node LTS only: never auto-bump the major. Dependabot still offers
       # 24.x minor/patch (-alpine) updates; bump the major by hand each
@@ -29,7 +29,7 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 21
+      default-days: 7
     # One PR per week for all action minor/patch bumps. Each merge to main
     # triggers a full multi-arch build + push + cosign + Trivy, and
     # cancel-in-progress is false on main, so N separate PRs = N queued
