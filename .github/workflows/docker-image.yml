@@ -5,6 +5,12 @@ on:
     branches: [ "main" ]
   pull_request:
   workflow_dispatch:
+  # Weekly rebuild on main: Alpine can publish base-image package fixes at any
+  # time, and without a commit there is no build to pick them up. The runtime
+  # stage runs `apk upgrade`, and Trivy re-scans. Safe for releases: the
+  # Create GitHub Release step skips when v<wrangler-version> already exists.
+  schedule:
+    - cron: "29 7 * * 1"   # Mondays 07:29 UTC (off the hour)
 
 env:
   IMAGE: ghcr.io/schack/cloudflare-d1-backup
